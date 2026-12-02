@@ -3737,6 +3737,169 @@ textarea.form-control {
   }
 }
 
+/* ==========================================================
+   MONKEYS RELOCATION PROJECT - SRI LANKA
+   ========================================================== */
+
+.monkey-relocation-section {
+  padding: 3.5rem 0;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, rgba(217, 119, 6, 0.04) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.monkey-relocation-banner {
+  background: var(--bg-card);
+  border: 2px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(16, 185, 129, 0.12);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 0;
+}
+
+.monkey-posters-pane {
+  background: #062118;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.monkey-poster-card {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  cursor: pointer;
+  text-decoration: none;
+  background: #041610;
+}
+
+.monkey-poster-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.monkey-poster-card:hover img {
+  transform: scale(1.025);
+}
+
+.monkey-poster-tag {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(6, 54, 40, 0.9);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.monkey-pledge-banner {
+  background: linear-gradient(135deg, rgba(6, 54, 40, 0.96) 0%, rgba(10, 77, 58, 0.96) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.15rem;
+  margin-bottom: 1.15rem;
+  color: #ffffff;
+}
+
+.monkey-pledge-banner h4 {
+  color: #fbbf24;
+  font-size: 0.96rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.monkey-pledge-banner p {
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.monkey-help-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.monkey-help-card {
+  background: var(--bg-subtle-green);
+  border: 1px solid var(--border-neon);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.65rem;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.monkey-help-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--emerald-vibrant);
+}
+
+.monkey-help-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--emerald-vibrant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.monkey-help-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--forest-deep);
+  margin: 0.15rem 0;
+}
+
+.monkey-help-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+@media (max-width: 960px) {
+  .monkey-relocation-banner {
+    grid-template-columns: 1fr;
+  }
+  .monkey-posters-pane {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .monkey-posters-pane {
+    grid-template-columns: 1fr;
+  }
+  .monkey-help-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 
 

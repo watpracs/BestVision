@@ -68,7 +68,8 @@ window.getProjectRefCode = function(proj) {
   if (p.includes('elephant') || p.includes('hospital') || p.includes('orphanage')) return 'BVF-ELEPHANT-HOSPITAL';
   if (p.includes('dog') || p.includes('shelter')) return 'BVF-STRAY-DOG-RESCUE';
   if (p.includes('lagoon') || p.includes('sunken') || p.includes('vessel')) return 'BVF-NEGOMBO-LAGOON';
-  if (p.includes('monkey')) return 'BVF-MONKEY-ISLAND';
+  if (p.includes('monkey island')) return 'BVF-MONKEY-ISLAND';
+  if (p.includes('monkey') || p.includes('relocation')) return 'BVF-MONKEY-RELOCATION';
   if (p.includes('waterway')) return 'BVF-CLEAN-WATERWAYS';
   if (p.includes('fishing gear')) return 'BVF-FISHING-GEAR';
   if (p.includes('school')) return 'BVF-RURAL-SCHOOLS';
@@ -119,7 +120,8 @@ window.openDonationModal = function(projectName, amount) {
           if (opt.value.trim().toLowerCase() === projectName.trim().toLowerCase() ||
               (projectName.toLowerCase().includes('elephant') && opt.value.toLowerCase().includes('elephant')) ||
               (projectName.toLowerCase().includes('dog') && opt.value.toLowerCase().includes('dog')) ||
-              (projectName.toLowerCase().includes('lagoon') && opt.value.toLowerCase().includes('lagoon'))) {
+              (projectName.toLowerCase().includes('lagoon') && opt.value.toLowerCase().includes('lagoon')) ||
+              (projectName.toLowerCase().includes('relocation') && opt.value.toLowerCase().includes('relocation'))) {
             s.value = opt.value;
             window.activeDonationProject = opt.value;
             matched = true;
@@ -257,6 +259,41 @@ window.openLagoonPoster = function(e) {
     document.body.style.overflow = 'hidden';
   } else {
     window.open('assets/images/negombo-lagoon-cleanup-poster.jpg', '_blank');
+  }
+};
+
+window.openMonkeyHeroPoster = function(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const modal = document.getElementById('monkeyHeroPosterModal');
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  } else {
+    window.open('assets/images/monkeys-relocation-hero-poster.jpg', '_blank');
+  }
+};
+
+window.openMonkeySolutionPoster = function(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const modal = document.getElementById('monkeySolutionPosterModal');
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  } else {
+    window.open('assets/images/monkeys-relocation-solution-poster.jpg', '_blank');
+  }
+};
+
+window.shareCampaign = function(title, text) {
+  const url = window.location.origin + '/index.html#monkey-relocation';
+  if (navigator.share) {
+    navigator.share({ title: title || document.title, text: text || '', url: url }).catch(() => {});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText((text ? text + ' ' : '') + url).then(() => {
+      if (window.showToast) window.showToast('Campaign link copied! Share it to spread awareness & kindness.');
+    }).catch(() => {});
+  } else {
+    window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank');
   }
 };
 
@@ -552,6 +589,19 @@ window.pendingProjectsData = {
     budget: "$21,000 USD / Year (Daily Stipends & Sanitization Gear for 25 Women)",
     ref: "BVF-MARKET-CLEANING",
     desc: "A dual-impact ecological model hiring vulnerable female heads-of-household for paid beach and municipal fish market sanitization, providing dignified daily incomes while cleaning urban habitats."
+  },
+  21: {
+    num: "21",
+    title: "Monkeys Relocation Project - Sri Lanka",
+    category: "Wildlife & Animals",
+    categoryIcon: "fa-paw",
+    badge: "New Humane Initiative",
+    badgeClass: "badge-urgent",
+    lead: "BVF Wildlife Coexistence & Veterinary Relocation Team",
+    target: "Island-Wide Villages, Towns & Protected Forest Sanctuaries",
+    budget: "Food, Veterinary Care, Humane Capture & Forest Transport Support",
+    ref: "BVF-MONKEY-RELOCATION",
+    desc: "Resolving Sri Lanka's human-monkey conflict with zero cruelty: (1) Safe Capture & Health Check with expert veterinary assessment; (2) Safe Transport to a protected forest sanctuary with food, water and space; (3) Continued monitoring, care and habitat tracking after release. We Do NOT Harm. We Protect."
   }
 };
 
@@ -627,6 +677,8 @@ window.checkAutoOpenDonation = function() {
         proj = 'Island-Wide Stray Dog Rescue & Shelter';
       } else if (proj.toLowerCase().includes('lagoon')) {
         proj = 'Negombo Lagoon Sunken Vessels & Debris Recovery';
+      } else if (proj.toLowerCase().includes('relocation') || proj.toLowerCase().includes('monkey')) {
+        proj = 'Monkeys Relocation Project - Sri Lanka';
       } else {
         proj = 'Elephant Hospital & Orphanage (Habarana / Minneriya / Anuradhapura)';
       }
